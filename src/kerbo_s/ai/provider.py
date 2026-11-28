@@ -1,6 +1,6 @@
 import json
 from typing import Protocol
-
+from openai import OpenAI, OpenAIError
 
 
 class Provider(Protocol):
@@ -26,3 +26,43 @@ class MockProvider:
                 ],
             }
         )
+
+ADVISORY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "explanation": {"type": "string"},
+        "risk_context": {"type": "string"},
+        "remediation": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["explanation", "risk_context", "remediation"],
+    "additionalProperties": False,
+}
+
+class OpenAIProvider:
+    def __init__(self, model: str, temperature: float):
+        self.model = model
+        self.temperature = temperature
+
+    def complete(self, prompt: str) -> str:
+        try:
+            with OpenAI(max_retries=0, timeout=30.0) as client:
+                response = client.responses.create(
+                    model=self.model,
+                    input=prompt,
+                    temperature=self.temperature,
+                    store=False,
+                    text={
+                        "format": {
+                            "type": "json_schema",
+                            "name": "kerbo_s_advisory",
+                            "strict": True,
+                            "schema": ADVISORY_SCHEMA,
+                        }
+                    },
+                )
+        except OpenAIError as exc:
+            raise ProviderUnavailable(
+                f"OpenAI request failed ({type(exc).__name__})."
+            ) from exc
+
+        return response.output_text
