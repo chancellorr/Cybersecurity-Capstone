@@ -1,5 +1,7 @@
 import json
 from typing import Protocol
+
+import yaml
 from openai import OpenAI, OpenAIError
 
 
@@ -43,6 +45,16 @@ class OpenAIProvider:
         self.model = model
         self.temperature = temperature
 
+    @classmethod
+    def from_config(cls, path: str = "config/app.yaml") -> "OpenAIProvider":
+        with open(path, encoding="utf-8") as handle:
+            settings = yaml.safe_load(handle)["ai"]
+
+        return cls(
+            model=settings["model"],
+            temperature=settings["temperature"],
+        )
+    
     def complete(self, prompt: str) -> str:
         try:
             with OpenAI(max_retries=0, timeout=30.0) as client:

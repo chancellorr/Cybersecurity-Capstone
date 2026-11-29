@@ -1,12 +1,18 @@
 import json
+import os
 
+from openai import OpenAIError
+
+from kerbo_s.ai import provider as provider_module
+from kerbo_s.ai.provider import MockProvider, OpenAIProvider
 from kerbo_s.ai.gateway import analyze_audit
-from kerbo_s.ai.provider import MockProvider
 from kerbo_s.config import Config
 from kerbo_s.engine import run_audit
 from kerbo_s.rules.kc01 import KC01PasswordAge
 from kerbo_s.snapshot.io import load_snapshot
 from kerbo_s.store.repository import list_findings, open_db, save_audit
+from datetime import datetime, timedelta, timezone
+from kerbo_s.ai.prompt import PROMPT_VERSION
 
 
 PRINCIPAL_NAME = "alice@KERBO.LAB"
@@ -21,7 +27,7 @@ class RecordingProvider(MockProvider):
         return super().complete(prompt)
 
 
-def _run_mock_audit(tmp_path, provider, source_text=""):
+def _run_mock_audit(tmp_path, provider, source_text="", *, settings=SETTINGS):
     snapshot_path = tmp_path / "snapshot.json"
     snapshot_path.write_text(
         json.dumps(
@@ -53,7 +59,7 @@ def _run_mock_audit(tmp_path, provider, source_text=""):
             conn, findings, [snapshot_path, log_path], [], mode="snapshot"
         )
         saved = list_findings(conn, audit_id)
-        analyze_audit(conn, audit_id, saved, provider, SETTINGS)
+        analyze_audit(conn, audit_id, saved, provider, settings)
         outputs = conn.execute(
             "SELECT * FROM ai_outputs WHERE audit_id = ?", (audit_id,)
         ).fetchall()
@@ -146,3 +152,35 @@ def test_tc_ai_05_reply_with_score_field_is_rejected_and_score_unchanged(tmp_pat
     assert output["status"] == "unavailable"
     assert output["output_json"] is None
     assert finding["score"] == baseline["score"]
+
+def test_tc_ai_06_no_key_audit_completes(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    calls = []
+
+    def fake_openai(**kwargs):
+        assert "OPENAI_API_KEY" not in os.environ
+        calls.append(1)
+        raise OpenAIError("Missing API key")
+
+    monkeypatch.setattr(provider_module, "OpenAI", fake_openai)
+
+    provider = OpenAIProvider(model="gpt-5.4-mini", temperature=0.2)
+    findings, outputs = _run_mock_audit(tmp_path, provider)
+
+    assert len(calls) == 1
+    assert len(findings) == 1
+    assert findings[0]["rule_id"] == "KC-01"
+    assert outputs == []
+
+def test_tc_ai_07_model_prompt_version_and_time_stored(tmp_path):
+    settings = {"provider": "mock", "model": "gpt-5.4-mini"}
+    before = datetime.now(timezone.utc).replace(microsecond=0)
+
+    _, (output,) = _run_mock_audit(tmp_path, MockProvider(), settings=settings)
+
+    created_at = datetime.fromisoformat(output["created_at"])
+    assert output["status"] == "ok"
+    assert output["model"] == settings["model"]
+    assert output["prompt_version"] == PROMPT_VERSION
+    assert created_at.utcoffset() == timedelta(0)
+    assert before <= created_at <= datetime.now(timezone.utc)

@@ -1,4 +1,4 @@
 PyQt6>=6.5
 PyYAML>=6.0
 pytest>=7.4
-openai>=1.0
+openai>=3.42.1
