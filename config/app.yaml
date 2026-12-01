@@ -1,7 +1,7 @@
 # Application settings. Never put API keys here; use the OPENAI_API_KEY environment variable.
 ai:
-  provider: mock          # mock | openai
-  model: TBD              # chosen in Sprint 2 (Design Document, Open Question 1)
+  provider: openai          # mock | openai
+  model: gpt-5.4-mini           
   temperature: 0.2
 paths:
   database: audit_output/kerbo_s.db
