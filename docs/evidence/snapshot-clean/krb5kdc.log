@@ -1,0 +1,127 @@
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab systemd[1]: Starting krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab (krb5kdc)[3117]: krb5-kdc.service: Referenced but unset environment variable evaluates to an empty string: DAEMON_ARGS
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab krb5kdc[3117]: Cannot open DB2 database '/var/lib/krb5kdc/principal': No such file or directory - while initializing database for realm KERBO.LAB
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab krb5kdc[3117]: krb5kdc: cannot initialize realm KERBO.LAB - see log file for details
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Control process exited, code=exited, status=1/FAILURE
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Failed with result 'exit-code'.
+2026-11-05T14:54:49+00:00 kdc.kerbo.lab systemd[1]: Failed to start krb5-kdc.service - Kerberos 5 Key Distribution Center.
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab systemd[1]: Starting krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab (krb5kdc)[4076]: krb5-kdc.service: Referenced but unset environment variable evaluates to an empty string: DAEMON_ARGS
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: preauth spake failed to initialize: No SPAKE preauth groups configured
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: setting up network...
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up UDP socket for address 0.0.0.0:750
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting pktinfo on socket 0.0.0.0:750
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up UDP socket for address [::]:750
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: setsockopt(10,IPV6_V6ONLY,1) worked
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting pktinfo on socket [::]:750
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up UDP socket for address 0.0.0.0:88
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting pktinfo on socket 0.0.0.0:88
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up UDP socket for address [::]:88
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: setsockopt(12,IPV6_V6ONLY,1) worked
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting pktinfo on socket [::]:88
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up TCP socket for address 0.0.0.0:750
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up TCP socket for address [::]:750
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: setsockopt(14,IPV6_V6ONLY,1) worked
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up TCP socket for address 0.0.0.0:88
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: Setting up TCP socket for address [::]:88
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: setsockopt(16,IPV6_V6ONLY,1) worked
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4076]: set up 8 sockets
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Can't open PID file '/run/krb5-kdc.pid' (yet?) after start: No such file or directory
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab krb5kdc[4077]: commencing operation
+2026-11-05T16:56:23+00:00 kdc.kerbo.lab systemd[1]: Started krb5-kdc.service - Kerberos 5 Key Distribution Center.
+2026-11-05T17:01:09+00:00 kdc.kerbo.lab systemd[1]: Stopping krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T17:01:09+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Deactivated successfully.
+2026-11-05T17:01:09+00:00 kdc.kerbo.lab systemd[1]: Stopped krb5-kdc.service - Kerberos 5 Key Distribution Center.
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab systemd[1]: Starting krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab (krb5kdc)[4489]: krb5-kdc.service: Referenced but unset environment variable evaluates to an empty string: DAEMON_ARGS
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: preauth spake failed to initialize: No SPAKE preauth groups configured
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: setting up network...
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up UDP socket for address 0.0.0.0:750
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting pktinfo on socket 0.0.0.0:750
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up UDP socket for address [::]:750
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: setsockopt(10,IPV6_V6ONLY,1) worked
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting pktinfo on socket [::]:750
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up UDP socket for address 0.0.0.0:88
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting pktinfo on socket 0.0.0.0:88
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up UDP socket for address [::]:88
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: setsockopt(12,IPV6_V6ONLY,1) worked
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting pktinfo on socket [::]:88
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up TCP socket for address 0.0.0.0:750
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up TCP socket for address [::]:750
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: setsockopt(14,IPV6_V6ONLY,1) worked
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up TCP socket for address 0.0.0.0:88
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: Setting up TCP socket for address [::]:88
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: setsockopt(16,IPV6_V6ONLY,1) worked
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4489]: set up 8 sockets
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab krb5kdc[4490]: commencing operation
+2026-11-05T17:01:53+00:00 kdc.kerbo.lab systemd[1]: Started krb5-kdc.service - Kerberos 5 Key Distribution Center.
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab systemd[1]: Stopping krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Deactivated successfully.
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab systemd[1]: Stopped krb5-kdc.service - Kerberos 5 Key Distribution Center.
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab systemd[1]: Starting krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab (krb5kdc)[5494]: krb5-kdc.service: Referenced but unset environment variable evaluates to an empty string: DAEMON_ARGS
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: preauth spake failed to initialize: No SPAKE preauth groups configured
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: setting up network...
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up UDP socket for address 0.0.0.0:750
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting pktinfo on socket 0.0.0.0:750
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up UDP socket for address [::]:750
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: setsockopt(10,IPV6_V6ONLY,1) worked
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting pktinfo on socket [::]:750
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up UDP socket for address 0.0.0.0:88
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting pktinfo on socket 0.0.0.0:88
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up UDP socket for address [::]:88
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: setsockopt(12,IPV6_V6ONLY,1) worked
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting pktinfo on socket [::]:88
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up TCP socket for address 0.0.0.0:750
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up TCP socket for address [::]:750
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: setsockopt(14,IPV6_V6ONLY,1) worked
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up TCP socket for address 0.0.0.0:88
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: Setting up TCP socket for address [::]:88
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: setsockopt(16,IPV6_V6ONLY,1) worked
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5494]: set up 8 sockets
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Can't open PID file '/run/krb5-kdc.pid' (yet?) after start: No such file or directory
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab krb5kdc[5500]: commencing operation
+2026-11-05T17:10:12+00:00 kdc.kerbo.lab systemd[1]: Started krb5-kdc.service - Kerberos 5 Key Distribution Center.
+2026-11-05T17:16:08+00:00 kdc.kerbo.lab krb5kdc[5500]: AS_REQ (6 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17), aes256-cts-hmac-sha384-192(20), aes128-cts-hmac-sha256-128(19), camellia128-cts-cmac(25), camellia256-cts-cmac(26)}) 127.0.0.1: NEEDED_PREAUTH: alice@KERBO.LAB for krbtgt/KERBO.LAB@KERBO.LAB, Additional pre-authentication required
+2026-11-05T17:16:17+00:00 kdc.kerbo.lab krb5kdc[5500]: AS_REQ (6 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17), aes256-cts-hmac-sha384-192(20), aes128-cts-hmac-sha256-128(19), camellia128-cts-cmac(25), camellia256-cts-cmac(26)}) 127.0.0.1: ISSUE: authtime 1793898977, etypes {rep=aes256-cts-hmac-sha1-96(18), tkt=aes256-cts-hmac-sha1-96(18), ses=aes256-cts-hmac-sha1-96(18)}, alice@KERBO.LAB for krbtgt/KERBO.LAB@KERBO.LAB
+2026-11-05T17:23:41+00:00 kdc.kerbo.lab krb5kdc[5500]: AS_REQ (6 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17), aes256-cts-hmac-sha384-192(20), aes128-cts-hmac-sha256-128(19), camellia128-cts-cmac(25), camellia256-cts-cmac(26)}) 127.0.0.1: NEEDED_PREAUTH: ben/admin@KERBO.LAB for krbtgt/KERBO.LAB@KERBO.LAB, Additional pre-authentication required
+2026-11-05T17:23:47+00:00 kdc.kerbo.lab krb5kdc[5500]: AS_REQ (6 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17), aes256-cts-hmac-sha384-192(20), aes128-cts-hmac-sha256-128(19), camellia128-cts-cmac(25), camellia256-cts-cmac(26)}) 127.0.0.1: ISSUE: authtime 1793899427, etypes {rep=aes256-cts-hmac-sha1-96(18), tkt=aes256-cts-hmac-sha1-96(18), ses=aes256-cts-hmac-sha1-96(18)}, ben/admin@KERBO.LAB for krbtgt/KERBO.LAB@KERBO.LAB
+2026-11-05T17:23:53+00:00 kdc.kerbo.lab krb5kdc[5500]: AS_REQ (6 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17), aes256-cts-hmac-sha384-192(20), aes128-cts-hmac-sha256-128(19), camellia128-cts-cmac(25), camellia256-cts-cmac(26)}) 127.0.0.1: NEEDED_PREAUTH: ben/admin@KERBO.LAB for kadmin/admin@KERBO.LAB, Additional pre-authentication required
+2026-11-05T17:24:00+00:00 kdc.kerbo.lab krb5kdc[5500]: AS_REQ (6 etypes {aes256-cts-hmac-sha1-96(18), aes128-cts-hmac-sha1-96(17), aes256-cts-hmac-sha384-192(20), aes128-cts-hmac-sha256-128(19), camellia128-cts-cmac(25), camellia256-cts-cmac(26)}) 127.0.0.1: ISSUE: authtime 1793899440, etypes {rep=aes256-cts-hmac-sha1-96(18), tkt=aes256-cts-hmac-sha1-96(18), ses=aes256-cts-hmac-sha1-96(18)}, ben/admin@KERBO.LAB for kadmin/admin@KERBO.LAB
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab systemd[1]: Stopping krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: Got signal to request exit
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: shutting down
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 16
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 15
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 14
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 13
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 12
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 11
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 10
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab krb5kdc[5500]: closing down fd 9
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab systemd[1]: krb5-kdc.service: Deactivated successfully.
+2026-11-05T19:13:16+00:00 kdc.kerbo.lab systemd[1]: Stopped krb5-kdc.service - Kerberos 5 Key Distribution Center.
+-- Boot f971e4bb9db8442293f29a1e2fd5e27e --
+2026-12-01T16:23:37+00:00 kdc.kerbo.lab systemd[1]: Starting krb5-kdc.service - Kerberos 5 Key Distribution Center...
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab (krb5kdc)[979]: krb5-kdc.service: Referenced but unset environment variable evaluates to an empty string: DAEMON_ARGS
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: preauth spake failed to initialize: No SPAKE preauth groups configured
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: setting up network...
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up UDP socket for address 0.0.0.0:750
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting pktinfo on socket 0.0.0.0:750
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up UDP socket for address [::]:750
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: setsockopt(10,IPV6_V6ONLY,1) worked
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting pktinfo on socket [::]:750
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up UDP socket for address 0.0.0.0:88
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting pktinfo on socket 0.0.0.0:88
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up UDP socket for address [::]:88
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: setsockopt(12,IPV6_V6ONLY,1) worked
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting pktinfo on socket [::]:88
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up TCP socket for address 0.0.0.0:750
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up TCP socket for address [::]:750
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: setsockopt(14,IPV6_V6ONLY,1) worked
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up TCP socket for address 0.0.0.0:88
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: Setting up TCP socket for address [::]:88
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: setsockopt(16,IPV6_V6ONLY,1) worked
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[979]: set up 8 sockets
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab krb5kdc[1092]: commencing operation
+2026-12-01T16:23:38+00:00 kdc.kerbo.lab systemd[1]: Started krb5-kdc.service - Kerberos 5 Key Distribution Center.
