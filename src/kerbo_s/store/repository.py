@@ -126,3 +126,61 @@ def list_findings(conn, audit_id) -> list:
         (audit_id,),
     ).fetchall()
     return [dict(row) for row in rows]
+
+
+# S3-09: review status and notes (FR-UI-04). The finding itself never changes; only its review row.
+REVIEW_STATUSES = ("open", "reviewed", "validated")
+
+
+def save_review(conn, finding_id, status, note="") -> None:
+    """Save (or replace) the review of one finding, with the time it was saved."""
+    if status not in REVIEW_STATUSES:
+        raise ValueError(f"Review status must be one of {', '.join(REVIEW_STATUSES)}, not {status!r}")
+    if conn.execute("SELECT 1 FROM findings WHERE id = ?", (finding_id,)).fetchone() is None:
+        raise ValueError(f"No finding with id {finding_id}")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with conn:
+        conn.execute(
+            "INSERT INTO reviews (finding_id, status, note, reviewed_at) VALUES (?, ?, ?, ?)"
+            " ON CONFLICT(finding_id) DO UPDATE SET status = excluded.status, note = excluded.note,"
+            " reviewed_at = excluded.reviewed_at",
+            (finding_id, status, note or "", now),
+        )
+
+
+def get_review(conn, finding_id) -> dict:
+    """The review of one finding; a finding nobody has reviewed yet is 'open' with no note."""
+    row = conn.execute("SELECT * FROM reviews WHERE finding_id = ?", (finding_id,)).fetchone()
+    if row is None:
+        return {"finding_id": finding_id, "status": "open", "note": "", "reviewed_at": None}
+    return dict(row)
+
+
+def review_statuses(conn, audit_id) -> dict:
+    """finding id -> review status for every reviewed finding of one audit."""
+    rows = conn.execute(
+        "SELECT r.finding_id, r.status FROM reviews r JOIN findings f ON f.id = r.finding_id"
+        " WHERE f.audit_id = ?", (audit_id,),
+    ).fetchall()
+    return {row["finding_id"]: row["status"] for row in rows}
+
+
+def finding_detail(conn, finding_id) -> dict:
+    """Everything the detail dialog shows (TC-UI-03): the finding, its evidence file and hash,
+    its newest AI output (or None) and its review."""
+    finding = conn.execute("SELECT * FROM findings WHERE id = ?", (finding_id,)).fetchone()
+    if finding is None:
+        raise ValueError(f"No finding with id {finding_id}")
+    artifact = None
+    if finding["artifact_id"] is not None:
+        artifact = conn.execute("SELECT * FROM artifacts WHERE id = ?", (finding["artifact_id"],)).fetchone()
+    ai = conn.execute(
+        "SELECT * FROM ai_outputs WHERE finding_id = ? AND kind = 'finding' ORDER BY id DESC LIMIT 1",
+        (finding_id,),
+    ).fetchone()
+    return {
+        "finding": dict(finding),
+        "artifact": dict(artifact) if artifact else None,
+        "ai": dict(ai) if ai else None,
+        "review": get_review(conn, finding_id),
+    }

@@ -1,0 +1,20 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "collected_at.txt": "f681dd8414fab793011cd24e2ecd5fac6c42a177bcbcdb15e9180461cd557785",
+    "commands.log": "c09961e9a3237c6f88d37bd6893158d0d4639b384e560c07a6af14cecf09303b",
+    "getpol_standard.txt": "de49cec0b0d38ef284a2b39a942d030ee8299efc353c2be3cf35654e8aabded5",
+    "getpols.txt": "161bd156bb16ca3083a08787e3a1aec94ae8418afb99b662a3c3c6c47811f324",
+    "getprinc_K_M@KERBO.LAB.txt": "c6c7a6b6c1eb65dd01d0ec3a514bdedff8c915d4e271a5af871827b54f3afc63",
+    "getprinc_alice@KERBO.LAB.txt": "4fc7fa5f5d23a1b1c478a04ee3412f780db9b1c84b210503634829ad410f018d",
+    "getprinc_ben_admin@KERBO.LAB.txt": "4a19d8e466684d882a28b1386b16ec078609966e8ae811b490c0ef37632c238d",
+    "getprinc_kadmin_admin@KERBO.LAB.txt": "0632c5fe91687b9cc2f633c1d3a187fae872ac8a8eaa0f58764c7e37a424f0e5",
+    "getprinc_kadmin_changepw@KERBO.LAB.txt": "926accea28424b88339eb3fc19aa4ddff71a33cf95622ded6623917fea98a7c5",
+    "getprinc_krbtgt_KERBO.LAB@KERBO.LAB.txt": "5af9af9a59ef0367e6a7095dff32dfa83476ffc1f611a4daa8cde16e6e6a82c2",
+    "kadm5.acl": "54650410db8caa18309b5de9b61efe08f9f973a093dc7735ca5985a5d8489ad6",
+    "kdc.conf": "4d80a9b3f16591aa61b91eeb981754430726757a90e988d9e403f1e76312454e",
+    "krb5.conf": "1b7e79d313be4685bfa7796b8a9983c73d6105c4d45948722b3efb6ef4555388",
+    "krb5kdc.log": "377f1dbcd0627bd22e629b98e61206d811cdefd453297cc0021cf8e1e3bced7d",
+    "listprincs.txt": "2079705594c514c5cb7bb85ecb3d21b34c102c7cf96d44363fc2c2b326e5637a"
+  }
+}

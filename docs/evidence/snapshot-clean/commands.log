@@ -1,0 +1,13 @@
+2026-12-01T16:29:34Z exit=0 kadmin.local -q listprincs
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getprinc K/M@KERBO.LAB
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getprinc alice@KERBO.LAB
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getprinc ben/admin@KERBO.LAB
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getprinc kadmin/admin@KERBO.LAB
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getprinc kadmin/changepw@KERBO.LAB
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getprinc krbtgt/KERBO.LAB@KERBO.LAB
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getpols
+2026-12-01T16:29:34Z exit=0 kadmin.local -q getpol standard
+2026-12-01T16:29:34Z exit=0 journalctl -u krb5-kdc --no-pager -o short-iso --since 2026-11-01
+2026-12-01T16:29:34Z read /etc/krb5.conf
+2026-12-01T16:29:34Z read /etc/krb5kdc/kdc.conf
+2026-12-01T16:29:34Z read /etc/krb5kdc/kadm5.acl

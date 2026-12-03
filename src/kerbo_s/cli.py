@@ -9,16 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import sqlite3
 import sys
 from dataclasses import asdict
-from pathlib import Path
 
-from kerbo_s.config import Config
-from kerbo_s.engine import run_audit
-from kerbo_s.snapshot.io import SnapshotError, load_snapshot
+from kerbo_s import service
+from kerbo_s.snapshot.io import SnapshotError
 from kerbo_s.snapshot.hashing import MISMATCH
-from kerbo_s.store.repository import database_path, fixture_inputs, open_db, save_audit, sha256_file
 
 
 def main(argv=None) -> int:
@@ -30,38 +26,29 @@ def main(argv=None) -> int:
     audit.add_argument("--db", help="SQLite file to save the audit in (default: paths.database in config/app.yaml)")
     args = parser.parse_args(argv)
 
+    # S3-09: the same load, run and save steps as the window (kerbo_s.service).
     try:
-        snapshot = load_snapshot(args.snapshot)
+        snapshot = service.load(args.snapshot)
     except SnapshotError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
-    findings = run_audit(snapshot, Config.load(args.config))
+    findings = service.audit(snapshot, args.config)
     json.dump([asdict(f) for f in findings], sys.stdout, indent=2, default=str)
     sys.stdout.write("\n")
 
     # S2-12: save every audit run with its findings, errors and input hashes (FR-DB-01).
-    is_folder = Path(args.snapshot).is_dir()
-    inputs = fixture_inputs(args.snapshot) if is_folder else [args.snapshot]
-    db = args.db or database_path()
     try:
-        conn = open_db(db)
-        try:
-            save_audit(conn, findings, inputs, snapshot.errors, mode="folder" if is_folder else "snapshot",
-                       collected_at=snapshot.collected_at, config_hash=sha256_file(args.config),
-                       integrity=snapshot.integrity)
-        finally:
-            conn.close()
-    except (sqlite3.Error, OSError) as exc:
-        print(f"Error: could not save the audit to {db}: {exc}", file=sys.stderr)
+        service.save(args.snapshot, snapshot, findings, args.db, config_path=args.config)
+    except service.SaveError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
         return 3
 
     # S3-05: a changed, missing or added file is reported, and the saved audit is flagged (TC-COL-09).
     if snapshot.integrity == MISMATCH:
         print("Warning: the snapshot failed its hash check; the audit was saved and flagged 'mismatch':",
               file=sys.stderr)
-        for source, message in snapshot.errors:
-            if message.startswith("hash mismatch") or source == "hashes.json":
-                print(f"  {source}: {message}", file=sys.stderr)
+        for source, message in service.hash_problems(snapshot.errors):
+            print(f"  {source}: {message}", file=sys.stderr)
         return 4
     return 0
 
