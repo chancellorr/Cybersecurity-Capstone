@@ -1,5 +1,5 @@
 """Build report data from saved audits."""
-
+import json
 import sqlite3
 
 from datetime import datetime, timezone
@@ -27,7 +27,7 @@ def build_report(conn, audit_id, kind):
         """,
         (audit_id,),
     )
-    
+
     audit = cursor.fetchone()
     if audit is None:
         raise ValueError(f"Audit {audit_id} does not exist")
@@ -38,14 +38,45 @@ def build_report(conn, audit_id, kind):
                f.observed, f.threshold, f.impact, f.exploitability,
                f.exposure, f.compliance, f.score, f.severity,
                a.command_or_path AS evidence_file,
-               a.sha256 AS evidence_sha256
+               a.sha256 AS evidence_sha256,
+               ai.label AS ai_label,
+               ai.output_json AS ai_output_json
         FROM findings AS f
         LEFT JOIN artifacts AS a ON a.id = f.artifact_id
+        LEFT JOIN ai_outputs AS ai
+          ON ai.id = (
+                SELECT id
+                FROM ai_outputs
+                WHERE audit_id = f.audit_id
+                  AND finding_id = f.id
+                  AND kind = 'finding'
+                ORDER BY id DESC
+                LIMIT 1
+            )
+            AND ai.status = 'ok'
         WHERE f.audit_id = ?
         ORDER BY f.score DESC, f.id ASC
         """,
         (audit_id,),
     )
+
+    findings = []
+    for row in cursor.fetchall():
+        finding = dict(row)
+        label = finding.pop("ai_label")
+        output_json = finding.pop("ai_output_json")
+
+        finding["ai_advisory"] = None
+        if output_json is not None:
+            output = json.loads(output_json)
+            finding["ai_advisory"] = {
+                "label": label,
+                "explanation": output["explanation"],
+                "remediation": output["remediation"],
+            }
+
+        findings.append(finding)
+
     return {
         "audit_id": audit_id,
         "kind": kind,
@@ -57,5 +88,5 @@ def build_report(conn, audit_id, kind):
             "ruleset_version": RULESET_VERSION,
             "integrity": audit["integrity"],
         },
-        "findings": [dict(row) for row in cursor.fetchall()],
+        "findings": findings,
     }
