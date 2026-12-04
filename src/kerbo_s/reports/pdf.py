@@ -1,10 +1,59 @@
 """Render Kerbo-S audit reports as PDFs."""
 
+import os
+
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from .builder import build_report, findings_digest
+
 from xml.sax.saxutils import escape
 
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
+
+class ReportError(Exception):
+    """Raised when a report cannot be exported."""
+
+def export_pdf(conn, audit_id, kind, path):
+    """Write an audit PDF, record its digest, and return the report ID."""
+    destination = Path(path)
+    report = build_report(conn, audit_id, kind)
+    digest = findings_digest(conn, audit_id)
+    temporary_path = None
+
+    try:
+        with NamedTemporaryFile(
+            dir=destination.parent, suffix=".pdf", delete=False
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+            render_pdf(temporary_file, report, digest)
+
+        os.chmod(temporary_path, 0o600)
+
+        with conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO reports (audit_id, kind, path, digest, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    audit_id,
+                    kind,
+                    str(destination),
+                    digest,
+                    report["header"]["generated_at"],
+                ),
+            )
+            os.replace(temporary_path, destination)
+
+        return cursor.lastrowid
+    except OSError as exc:
+        raise ReportError(f"Cannot write the report to {destination}: {exc}") from exc
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 def render_pdf(destination, report, digest):
     styles = getSampleStyleSheet()

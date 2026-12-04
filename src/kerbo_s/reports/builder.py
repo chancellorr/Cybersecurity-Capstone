@@ -26,6 +26,19 @@ def findings_digest(conn, audit_id):
     canonical_json = json.dumps(rows, sort_keys=True, separators=(",", ":"))
     return sha256(canonical_json.encode("utf-8")).hexdigest()
 
+def verify_report(conn, report_id):
+    """Return whether the saved report digest matches the current findings."""
+    row = conn.execute(
+        "SELECT audit_id, digest FROM reports WHERE id = ?",
+        (report_id,),
+    ).fetchone()
+
+    if row is None:
+        raise ValueError(f"Report {report_id} does not exist")
+
+    audit_id, stored_digest = row
+    return findings_digest(conn, audit_id) == stored_digest
+
 def build_report(conn, audit_id, kind):
     if kind not in ("technical", "executive"):
         raise ValueError(f"Unsupported report kind: {kind}")
