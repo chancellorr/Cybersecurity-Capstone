@@ -5,10 +5,10 @@ import sqlite3
 from datetime import datetime, timezone
 
 from kerbo_s import RULESET_VERSION, __version__
-
+from collections import Counter
 
 def build_report(conn, audit_id, kind):
-    if kind != "technical":
+    if kind not in ("technical", "executive"):
         raise ValueError(f"Unsupported report kind: {kind}")
 
     cursor = conn.cursor()
@@ -77,7 +77,7 @@ def build_report(conn, audit_id, kind):
 
         findings.append(finding)
 
-    return {
+    report = {
         "audit_id": audit_id,
         "kind": kind,
         "header": {
@@ -88,5 +88,24 @@ def build_report(conn, audit_id, kind):
             "ruleset_version": RULESET_VERSION,
             "integrity": audit["integrity"],
         },
-        "findings": findings,
     }
+
+    if kind == "technical":
+        report["findings"] = findings
+    else:
+        report["severity_counts"] = dict(
+            Counter(finding["severity"] for finding in findings)
+        )
+        report["top_risks"] = findings[:5]
+        report["priorities"] = [
+            {
+                "finding_id": finding["id"],
+                "rule_id": finding["rule_id"],
+                "score_rank": rank,
+                "ai_rank": None,
+            }
+            for rank, finding in enumerate(findings, start=1)
+        ]
+        report["compliance_summary"] = "AI analysis unavailable"
+
+    return report
