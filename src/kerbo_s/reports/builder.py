@@ -129,15 +129,57 @@ def build_report(conn, audit_id, kind):
             Counter(finding["severity"] for finding in findings)
         )
         report["top_risks"] = findings[:5]
+        groups = _load_audit_ai_output(conn, audit_id, "groups")
+        remediation_order = groups.get("remediation_order")
+        if not isinstance(remediation_order, list):
+            remediation_order = []
+        
+        ai_ranks = {
+            finding_id: rank
+            for rank, finding_id in enumerate(remediation_order, start=1)
+            if type(finding_id) is int
+        }
         report["priorities"] = [
             {
                 "finding_id": finding["id"],
                 "rule_id": finding["rule_id"],
                 "score_rank": rank,
-                "ai_rank": None,
+                "ai_rank": ai_ranks.get(finding["id"]),
             }
             for rank, finding in enumerate(findings, start=1)
         ]
-        report["compliance_summary"] = "AI analysis unavailable"
+        narrative = _load_audit_ai_output(conn, audit_id, "narrative")
+        summary = narrative.get("compliance_summary")
+        report["compliance_summary"] = (
+            summary.strip()
+            if isinstance(summary, str) and summary.strip()
+            else "AI analysis unavailable"
+        )
 
     return report
+
+def _load_audit_ai_output(conn, audit_id, kind):
+    """Read the latest successful audit-level AI output for a report."""
+    row = conn.execute(
+        """
+        SELECT output_json
+        FROM ai_outputs
+        WHERE audit_id = ?
+          AND kind = ?
+          AND finding_id IS NULL
+          AND status = 'ok'
+        ORDER BY id DESC
+        LIMIT 1
+        """,
+        (audit_id, kind),
+    ).fetchone()
+
+    if row is None or row[0] is None:
+        return {}
+
+    try:
+        output = json.loads(row[0])
+    except json.JSONDecodeError:
+        return {}
+
+    return output if isinstance(output, dict) else {}
