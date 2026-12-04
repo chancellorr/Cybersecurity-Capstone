@@ -6,6 +6,25 @@ from datetime import datetime, timezone
 
 from kerbo_s import RULESET_VERSION, __version__
 from collections import Counter
+from hashlib import sha256
+
+def findings_digest(conn, audit_id):
+    """Return the SHA-256 digest of an audit's saved finding rows."""
+    cursor = conn.cursor()
+    cursor.row_factory = sqlite3.Row
+    cursor.execute(
+        """
+        SELECT id, rule_id, object_type, object_id,
+               observed, threshold, score, severity
+        FROM findings
+        WHERE audit_id = ?
+        ORDER BY id
+        """,
+        (audit_id,),
+    )
+    rows = [dict(row) for row in cursor.fetchall()]
+    canonical_json = json.dumps(rows, sort_keys=True, separators=(",", ":"))
+    return sha256(canonical_json.encode("utf-8")).hexdigest()
 
 def build_report(conn, audit_id, kind):
     if kind not in ("technical", "executive"):
