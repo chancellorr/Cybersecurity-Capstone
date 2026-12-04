@@ -1,7 +1,12 @@
 from datetime import datetime
 from pathlib import Path
 from kerbo_s.models import Principal, Policy, Snapshot
-from kerbo_s.parsers.kerberos_conf import parse_profile
+from kerbo_s.parsers.kerberos_conf import load_profile
+
+def _included_snapshot_name(path) -> str:
+    """Convert a Kerberos path into the collector's flattened snapshot name."""
+    text = str(path).replace("\\", "/").replace(":", "").strip("/")
+    return "included/" + text.replace("/", "_")
 
 def classify_principal(name: str) -> str:
     """Classify a Kerberos principal by its name."""
@@ -217,6 +222,34 @@ def load_fixture_dir(path) -> Snapshot:
             snapshot.errors.append((filename, str(exc)))
             return None
 
+    def read_config(config_path):
+        """Read either a root config or its flattened included copy."""
+        path_text = str(config_path)
+
+        if path_text in ("krb5.conf", "kdc.conf"):
+            file_path = folder / path_text
+        else:
+            file_path = folder / _included_snapshot_name(path_text)
+
+        return file_path.read_text(encoding="utf-8")
+
+    def list_config_dir(directory):
+        """Reconstruct an includedir listing from flattened snapshot files."""
+        included_folder = folder / "included"
+
+        if not included_folder.is_dir():
+            return []
+
+        flattened_directory = _included_snapshot_name(directory)
+        directory_name = flattened_directory.split("/", 1)[1]
+        prefix = directory_name + "_"
+
+        return [
+            file_path.name[len(prefix):]
+            for file_path in included_folder.iterdir()
+            if file_path.is_file() and file_path.name.startswith(prefix)
+        ]
+
     # Load principal names and their detail files.
     principal_list = read_file("listprincs.txt")
 
@@ -263,14 +296,18 @@ def load_fixture_dir(path) -> Snapshot:
             except ValueError as exc:
                 snapshot.errors.append((filename, str(exc)))
 
-    # Load the Kerberos config files with parse_profile (S2-09, FR-COL-03).
+    # Load root Kerberos configs and their captured include files.
     for filename in ("krb5.conf", "kdc.conf"):
-        content = read_file(filename)
-
-        if content is None:
+        if not (folder / filename).is_file():
+            snapshot.errors.append((filename, f"Missing configuration file: {filename}"))
             continue
 
-        settings, errors = parse_profile(content, filename)
+        settings, errors = load_profile(
+            filename,
+            filename,
+            read=read_config,
+            listdir=list_config_dir,
+        )
         snapshot.config.extend(settings)
         snapshot.errors.extend(errors)
 

@@ -68,3 +68,28 @@ def test_tc_col_07_bad_config_line_is_an_error_not_a_crash(tmp_path):
     assert len(snapshot.errors) == 1
     assert snapshot.errors[0][0] == "kdc.conf"
     assert "kdc.conf/realms/KERBO.LAB/max_life" in settings(snapshot)
+
+def test_tc_col_03_fixture_reads_flattened_included_config(tmp_path):
+    folder = tmp_path / "clean"
+    shutil.copytree(REAL / "clean", folder)
+
+    included_folder = folder / "included"
+    included_folder.mkdir()
+
+    included_config = included_folder / "etc_krb5.conf.d_crypto.conf"
+    included_config.write_text(
+        "[libdefaults]\n"
+        "permitted_enctypes = aes256-cts-hmac-sha1-96\n",
+        encoding="utf-8",
+    )
+
+    snapshot = load_fixture_dir(folder)
+    found = settings(snapshot)
+
+    object_id = (
+        "krb5.conf>/etc/krb5.conf.d/crypto.conf"
+        "/libdefaults/permitted_enctypes"
+    )
+
+    assert snapshot.errors == []
+    assert found[object_id] == "aes256-cts-hmac-sha1-96"
