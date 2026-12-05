@@ -1,4 +1,9 @@
-from kerbo_s.parsers.kerberos_conf import duration_seconds, parse_profile
+from kerbo_s.parsers.kerberos_conf import (
+    duration_seconds,
+    include_targets,
+    load_profile,
+    parse_profile,
+)
 
 KDC_CONF = """[kdcdefaults]
     kdc_ports = 750,88
@@ -61,3 +66,118 @@ def test_tc_col_03_durations():
 def test_tc_col_03_include_directives_are_not_errors():
     found, errors = parse_profile("includedir /etc/krb5.conf.d/\ninclude /etc/krb5.extra\n[libdefaults]\n  ok = 1\n", "krb5.conf")
     assert errors == [] and [s.key for s in found] == ["ok"]
+
+def test_tc_col_03_include_targets_ignore_modules():
+    text = (
+        "include /etc/krb5.extra\n"
+        "includedir /etc/krb5.conf.d/\n"
+        "module openssl:/usr/lib/krb5/plugin.so\n"
+    )
+
+    assert include_targets(text) == [
+        ("include", "/etc/krb5.extra"),
+        ("includedir", "/etc/krb5.conf.d/"),
+    ]
+
+def test_tc_col_03_included_file_settings_are_read(tmp_path):
+    main_file = tmp_path / "krb5.conf"
+    included_file = tmp_path / "extra.conf"
+
+    main_file.write_text(
+        f"include {included_file}\n"
+        "[libdefaults]\n"
+        "default_realm = KERBO.LAB\n",
+        encoding="utf-8",
+    )
+
+    included_file.write_text(
+        "[libdefaults]\n"
+        "allow_weak_crypto = true\n",
+        encoding="utf-8",
+    )
+
+    found, errors = load_profile(main_file, "krb5.conf")
+
+    assert errors == []
+
+    values = {setting.object_id: setting.value for setting in found}
+    included_label = str(included_file).replace("\\", "/")
+
+    assert values["krb5.conf/libdefaults/default_realm"] == "KERBO.LAB"
+    assert (
+        values[
+            f"krb5.conf>{included_label}/libdefaults/allow_weak_crypto"
+        ]
+        == "true"
+    )
+
+def test_tc_col_03_includedir_reads_conf_files_only(tmp_path):
+    main_file = tmp_path / "krb5.conf"
+    included_dir = tmp_path / "krb5.conf.d"
+    included_dir.mkdir()
+
+    main_file.write_text(
+        f"includedir {included_dir}\n",
+        encoding="utf-8",
+    )
+
+    (included_dir / "crypto.conf").write_text(
+        "[libdefaults]\n"
+        "permitted_enctypes = aes256-cts-hmac-sha1-96\n",
+        encoding="utf-8",
+    )
+
+    (included_dir / "defaults").write_text(
+        "[libdefaults]\n"
+        "dns_lookup_kdc = false\n",
+        encoding="utf-8",
+    )
+
+    (included_dir / "notes.txt").write_text(
+        "[libdefaults]\n"
+        "invalid_text_file = true\n",
+        encoding="utf-8",
+    )
+
+    (included_dir / "backup.conf~").write_text(
+        "[libdefaults]\n"
+        "invalid_backup_file = true\n",
+        encoding="utf-8",
+    )
+
+    found, errors = load_profile(main_file, "krb5.conf")
+
+    assert errors == []
+
+    keys = {setting.key for setting in found}
+
+    assert "permitted_enctypes" in keys
+    assert "dns_lookup_kdc" in keys
+    assert "invalid_text_file" not in keys
+    assert "invalid_backup_file" not in keys
+
+def test_tc_col_03_include_loop_stops_with_error(tmp_path):
+    first_file = tmp_path / "first.conf"
+    second_file = tmp_path / "second.conf"
+
+    first_file.write_text(
+        f"include {second_file}\n"
+        "[libdefaults]\n"
+        "default_realm = KERBO.LAB\n",
+        encoding="utf-8",
+    )
+
+    second_file.write_text(
+        f"include {first_file}\n"
+        "[libdefaults]\n"
+        "dns_lookup_kdc = false\n",
+        encoding="utf-8",
+    )
+
+    found, errors = load_profile(first_file, "krb5.conf")
+
+    keys = {setting.key for setting in found}
+
+    assert "default_realm" in keys
+    assert "dns_lookup_kdc" in keys
+    assert any("include loop" in message for _, message in errors)
