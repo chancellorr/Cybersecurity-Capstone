@@ -71,6 +71,15 @@ CREATE TABLE IF NOT EXISTS ai_outputs (
     )
 );
 
+CREATE TABLE IF NOT EXISTS reports (
+    id INTEGER PRIMARY KEY,
+    audit_id INTEGER NOT NULL REFERENCES audits(id),
+    kind TEXT NOT NULL CHECK (kind IN ('technical', 'executive')),
+    path TEXT NOT NULL,
+    digest TEXT NOT NULL CHECK (length(digest) = 64),
+    created_at TEXT NOT NULL
+);
+
 CREATE TRIGGER IF NOT EXISTS findings_no_update
 BEFORE UPDATE ON findings
 BEGIN SELECT RAISE(ABORT, 'findings are immutable'); END;
